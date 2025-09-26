@@ -16,8 +16,9 @@ def take_session(session_id):
 
 template_chat = ChatPromptTemplate(
     [
-        SystemMessage("Responda o usuário com respostas diretas e o mais curtas possíveis, mas sempre respondendo a dúvida dele. As dúvidas são referentes a programação em {topic}. Qualquer outra dúvida que não seja desse tema apenas responda: não sou especialista no tema"),
-        MessagesPlaceholder("history")
+        ("system", "Responda o usuário com respostas diretas e o mais curtas possíveis, mas sempre respondendo a dúvida dele. As dúvidas são referentes a programação em {topic}. Qualquer outra dúvida que não seja desse tema apenas responda: não sou especialista no tema"),
+        ("placeholder", "{history}"),
+        ("user", "{message}")
     ], partial_variables={"topic": "Python"}
 )
 

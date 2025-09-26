@@ -1,20 +1,15 @@
 import streamlit as st
-from langchain_core.messages import HumanMessage, SystemMessage, AIMessage
-from model_openai import chain_memory
+from model_openai import chain_memory, chats
 
-def open_chat(prompt, chain):
-    if "messages" in st.session_state:
-        messages = st.session_state["messages"]
-    else:
-        messages = []
-        st.session_state["messages"] = messages
+def open_chat(prompt, chain_memory, chats):
+    area = st.selectbox("Choose what Python area your doubt?", options=["Data", "Sites", "Automations"])
+    config = {"configurable": {"session_id":area}}
     
     if prompt:
-        messages.append(HumanMessage(prompt))
-        answer_ai = chain.invoke({"history": messages})
-        messages.append(answer_ai)
+        chain_memory.invoke({"message": prompt}, config=config)
 
-        for message in messages:
+    if area in chats:
+        for message in chats[area].messages:
             if message.type != "system":
                 with st.chat_message(message.type):
                     st.write(message.content)
@@ -24,7 +19,7 @@ def my_app():
     st.header("The new Ruivo best Python chatbot", divider=True)
     st.markdown("#### Clear your doubts about Python here: ")
     prompt = st.chat_input("Digite your prompt here: ")
-    open_chat(prompt, chain_memory)
+    open_chat(prompt, chain_memory, chats)
 
 
 if __name__ == "__main__":
